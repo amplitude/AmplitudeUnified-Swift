@@ -2,7 +2,6 @@ const { readFile, writeFile } = require("node:fs/promises");
 const { join } = require("node:path");
 
 module.exports = {
-  "branches": ["main"],
   "plugins": [
     ["@semantic-release/commit-analyzer", {
       "preset": "angular",
@@ -29,9 +28,5 @@ module.exports = {
         await writeFile(file, source.replace(versionDeclaration, replacement));
       }
     },
-    ["@semantic-release/git", {
-      "assets": ["CHANGELOG.md", "Sources/AmplitudeUnified/Constants.swift"],
-      "message": "chore(release): ${nextRelease.version} [skip ci]\n\n${nextRelease.notes}"
-    }],
   ],
 }
